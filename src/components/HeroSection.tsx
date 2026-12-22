@@ -58,7 +58,7 @@ const HeroSection = () => {
                 </a>
               </Button>
               <Button variant="hero-outline" size="lg" asChild className="rounded-xl tracking-wider border-primary/30 text-primary hover:bg-primary/10">
-                <a href="/Akash-vaddapelli-resume.pdf" download="Akash-Vaddapelli-Resume.pdf">
+                <a href={`${import.meta.env.BASE_URL}Akash-vaddapelli-resume.pdf`} download="Akash-Vaddapelli-Resume.pdf">
                   Download Resume <Download className="ml-1" size={18} />
                 </a>
               </Button>
@@ -66,7 +66,7 @@ const HeroSection = () => {
           </div>
 
           {/* Profile with Omnitrix ring */}
-          <div className="flex justify-center lg:justify-end animate-fade-in-up" style={{ animationDelay: "0.4s", opacity: 0 }}>
+          <div className="flex justify-center lg:justify-end mt-8 lg:mt-0 animate-fade-in-up" style={{ animationDelay: "0.4s", opacity: 0 }}>
             <div className="relative">
               {/* Speech bubble */}
               <div

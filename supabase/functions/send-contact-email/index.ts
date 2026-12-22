@@ -6,6 +6,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const isText = (value: unknown, max: number): value is string =>
+  typeof value === "string" && value.trim().length > 0 && value.length <= max;
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -14,8 +20,8 @@ serve(async (req) => {
   try {
     const { name, email, message } = await req.json();
 
-    if (!name || !email || !message) {
-      return new Response(JSON.stringify({ error: "Missing required fields" }), {
+    if (!isText(name, 100) || !isText(email, 254) || !isText(message, 5000)) {
+      return new Response(JSON.stringify({ error: "Missing or too long fields" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -35,13 +41,13 @@ serve(async (req) => {
       body: JSON.stringify({
         from: "Portfolio Contact <onboarding@resend.dev>",
         to: ["akashvaddapelli862@gmail.com"],
-        subject: `Portfolio Contact: ${name}`,
+        subject: `Portfolio Contact: ${name.replace(/[\r\n]+/g, " ")}`,
         html: `
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Message:</strong></p>
-          <p>${message}</p>
+          <p style="white-space: pre-wrap">${escapeHtml(message)}</p>
         `,
         reply_to: email,
       }),

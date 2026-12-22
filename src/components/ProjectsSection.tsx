@@ -16,7 +16,7 @@ const projects = [
       "An innovative application that uses computer vision to detect hand gestures via webcam and maps them to system volume controls in real time.",
     features: ["Hand Detection", "Real-time Volume Control", "Webcam Integration"],
     tech: ["Python", "OpenCV", "MediaPipe"],
-    github: "#",
+    github: "",
   },
   {
     title: "Task Management System",
@@ -105,17 +105,19 @@ const ProjectsSection = () => {
                     ))}
                   </div>
 
-                  <div className="pt-4">
-                    <Button
-                      size="sm"
-                      className="bg-primary text-primary-foreground hover:bg-primary/90 glow-green hover:glow-green-strong hover:scale-105 transition-all duration-300 rounded-xl font-display tracking-wider text-xs"
-                      asChild
-                    >
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github size={16} /> VIEW CODE
-                      </a>
-                    </Button>
-                  </div>
+                  {project.github && (
+                    <div className="pt-4">
+                      <Button
+                        size="sm"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90 glow-green hover:glow-green-strong hover:scale-105 transition-all duration-300 rounded-xl font-display tracking-wider text-xs"
+                        asChild
+                      >
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <Github size={16} /> VIEW CODE
+                        </a>
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

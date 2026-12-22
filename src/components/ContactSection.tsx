@@ -34,8 +34,8 @@ const ContactSection = () => {
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
       setForm({ name: "", email: "", message: "" });
       setErrors({});
-    } catch (err: any) {
-      toast({ title: "Failed to send", description: err.message || "Something went wrong. Please try again.", variant: "destructive" });
+    } catch (err) {
+      toast({ title: "Failed to send", description: (err instanceof Error && err.message) || "Something went wrong. Please try again.", variant: "destructive" });
     } finally {
       setSending(false);
     }
@@ -102,6 +102,8 @@ const ContactSection = () => {
             >
               <div>
                 <Input
+                  aria-label="Your name"
+                  maxLength={100}
                   placeholder="Your Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -112,6 +114,8 @@ const ContactSection = () => {
               <div>
                 <Input
                   type="email"
+                  aria-label="Your email"
+                  maxLength={254}
                   placeholder="Your Email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -121,6 +125,8 @@ const ContactSection = () => {
               </div>
               <div>
                 <Textarea
+                  aria-label="Your message"
+                  maxLength={5000}
                   placeholder="Your Message"
                   rows={5}
                   value={form.message}

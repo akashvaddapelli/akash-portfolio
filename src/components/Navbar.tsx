@@ -18,13 +18,11 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       const sections = navLinks.map((l) => l.href.replace("#", ""));
-      for (const id of sections.reverse()) {
+      const current = sections.reverse().find((id) => {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 120) {
-          setActiveSection(id);
-          break;
-        }
-      }
+        return el && el.getBoundingClientRect().top <= 120;
+      });
+      setActiveSection(current ?? "");
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -47,7 +45,7 @@ const Navbar = () => {
           <div className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full glow-green" />
         </a>
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center">
           <div className="flex items-center gap-1 bg-card/80 rounded-full px-2 py-1.5 border border-border/50">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
@@ -70,7 +68,7 @@ const Navbar = () => {
 
         <a
           href="#contact"
-          className="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary text-primary-foreground text-xs font-display font-bold tracking-widest glow-green-strong hover:scale-105 transition-all duration-300"
+          className="hidden lg:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary text-primary-foreground text-xs font-display font-bold tracking-widest glow-green-strong hover:scale-105 transition-all duration-300"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-foreground/75" />
@@ -80,7 +78,7 @@ const Navbar = () => {
         </a>
 
         <button
-          className="md:hidden text-foreground p-2 rounded-lg hover:bg-primary/10 transition-colors"
+          className="lg:hidden text-foreground p-2 rounded-lg hover:bg-primary/10 transition-colors"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
         >
@@ -89,7 +87,7 @@ const Navbar = () => {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-xl border-t border-primary/10 animate-fade-in">
+        <div className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-primary/10 animate-fade-in">
           <ul className="flex flex-col items-center gap-2 py-6 px-6">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");

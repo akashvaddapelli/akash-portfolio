@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const ResumeSection = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/Akash-vaddapelli-resume.pdf";
+    link.href = `${import.meta.env.BASE_URL}Akash-vaddapelli-resume.pdf`;
     link.download = "Akash-Vaddapelli-Resume.pdf";
     link.type = "application/pdf";
     document.body.appendChild(link);
